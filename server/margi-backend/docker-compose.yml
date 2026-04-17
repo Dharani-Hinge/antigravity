@@ -1,0 +1,67 @@
+services:
+  # --- Redis Cache (Keep this local for speed) ---
+  redis:
+    image: redis:7-alpine
+    container_name: margi-redis
+    command: redis-server --save 60 1 --loglevel warning --maxmemory 256mb --maxmemory-policy allkeys-lru
+    restart: always
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - redis_data:/data
+    networks:
+      - margi-network
+
+  # --- FastAPI Backend ---
+  api:
+    build: .
+    container_name: margi-api
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      # DATABASE_URL will now be pulled directly from your .env (your Neon link)
+    networks:
+      - margi-network
+    restart: always
+
+  # --- Next.js Frontend ---
+  web:
+    build:
+      context: ../mArgI
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_GITHUB_ID: Ov23liyqFG30rSJZY3gJ
+    container_name: margi-web
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    env_file:
+      - ../mArgI/.env
+    environment:
+      - INTERNAL_API_URL=http://api:8000/api/v1
+      - BACKEND_URL=http://api:8000
+    networks:
+      - margi-network
+
+networks:
+  margi-network:
+    driver: bridge
+
+volumes:
+  redis_data:

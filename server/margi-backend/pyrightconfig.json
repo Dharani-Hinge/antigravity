@@ -1,0 +1,11 @@
+{
+    "venvPath": "c:/Users/potag/OneDrive/Desktop/Margi Python/margi-backend",
+    "venv": "venv",
+    "include": ["app"],
+    "executionEnvironments": [
+        {
+            "root": "app",
+            "extraPaths": ["."]
+        }
+    ]
+}

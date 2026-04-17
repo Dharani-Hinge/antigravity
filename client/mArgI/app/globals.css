@@ -1,0 +1,182 @@
+@import "tailwindcss";
+/* Neon Orange Theme */
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: 0.5rem;
+}
+
+:root {
+  /* Light Mode */
+  --background: #FFFFFF; /* Pure White background everywhere */
+  --foreground: #1E293B; /* Dark slate text for headings */
+  
+  --card: #FFFFFF;
+  --card-foreground: #1E293B;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #1E293B;
+  
+  /* Deep Navy */
+  --primary: #1A365D; 
+  --primary-foreground: #FFFFFF;
+  
+  /* Vibrant Amber */
+  --secondary: #F6AD55;
+  --secondary-foreground: #1A365D;
+  
+  --muted: #F8F9FA; /* The exact light grey/blue from the stats strip in the photo */
+  --muted-foreground: #6B7280; /* The exact slate grey for body text like 'Everything you need...' */
+  
+  /* Sky Blue */
+  --accent: #3182CE;
+  --accent-foreground: #F7FAFC;
+  
+  --destructive: #E53E3E;
+  --destructive-foreground: #F7FAFC;
+  
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #F6AD55; /* Amber Ring */
+}
+
+.dark {
+  /* Dark Mode - Deep Navy & Sky Blue */
+  --background: #152540; /* Very Deep Navy */
+  --foreground: #F7FAFC; /* Paper White */
+  
+  --card: #1A365D; /* Deep Navy Card */
+  --card-foreground: #F7FAFC;
+  
+  --popover: #1A365D;
+  --popover-foreground: #F7FAFC;
+  
+  /* Vibrant Amber */
+  --primary: #F6AD55;     
+  --primary-foreground: #1A365D;
+  
+  --secondary: #3182CE; /* Sky Blue */
+  --secondary-foreground: #F7FAFC;
+  
+  --muted: #2A4365;
+  --muted-foreground: #A0AEC0;
+  
+  --accent: #3182CE;
+  --accent-foreground: #F7FAFC;
+  
+  --destructive: #FC8181;
+  --destructive-foreground: #1A365D;
+  
+  --border: #2A4365;
+  --input: #2A4365;
+  --ring: #F6AD55; /* Amber Ring */
+}
+
+@layer utilities {
+  .gradient-title {
+    @apply bg-gradient-to-r from-[#1A365D] via-[#3182CE] to-[#F6AD55] font-extrabold tracking-tighter text-transparent bg-clip-text pb-2 pr-2;
+  }
+  
+  .animate-gradient-x {
+    background-size: 200% 200%;
+    animation: gradient-x 15s ease infinite;
+  }
+
+  /* Fade In Up Animation */
+  .animate-fadeInUp {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* Animation Delays */
+  .delay-100 {
+    animation-delay: 0.1s;
+  }
+
+  .delay-200 {
+    animation-delay: 0.2s;
+  }
+
+  .delay-300 {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    /* Scale down ALL rem-based sizes proportionally across the entire site.
+       14px base (vs browser default 16px) = ~12.5% smaller everywhere.
+       This means text-4xl (36px → 31.5px), text-2xl (24px → 21px), etc. */
+    font-size: 14px;
+    -webkit-text-size-adjust: 100%;
+  }
+  html, body {
+    @apply bg-background text-foreground;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* Professional heading scale — prevents lone h1/h2 from being oversized */
+  h1 {
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: clamp(1.15rem, 2vw, 1.375rem);
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  h3 {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  h4, h5, h6 {
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  p, span, li {
+    font-size: 0.875rem;  /* 12.25px at 14px base — clean small body text */
+    line-height: 1.65;
+  }
+}

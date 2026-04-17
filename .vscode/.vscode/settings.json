@@ -1,0 +1,17 @@
+{
+    "python.analysis.extraPaths": [
+        "./margi-backend",
+        "./margi-backend/app"
+    ],
+    "python.analysis.autoImportCompletions": true,
+    "python.defaultInterpreterPath": "${workspaceFolder}/margi-backend/venv/Scripts/python.exe",
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    "python.languageServer": "Default",
+    "python.analysis.diagnosticMode": "workspace",
+    "python.envFile": "${workspaceFolder}/margi-backend/.env",
+    "python.analysis.indexing": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.featureFlags": {
+        "pylanceExtraPaths": true
+    }
+}

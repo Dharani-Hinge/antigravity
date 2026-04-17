@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env*
+.git
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker_compose.prod.yml
+*.db
+*.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+uploads/
