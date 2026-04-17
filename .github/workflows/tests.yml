@@ -1,0 +1,13 @@
+name: Basic Setup Check
+on: [push]
+
+jobs:
+  check-folders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check if folders exist
+        run: |
+          ls -d client
+          ls -d server
+          echo "Folders are organized correctly!"
